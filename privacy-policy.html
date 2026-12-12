@@ -145,7 +145,7 @@
             <li><strong>Apple:</strong> if you choose to sign in with Apple, and for delivering push notifications to iPhone through the Apple Push Notification service.</li>
             <li><strong>Expo:</strong> delivers push notifications to your device through Expo's push notification service. The app may also receive updates through Expo's update service.</li>
         </ul>
-        <p>At the moment, Google and Apple sign-in are handled through our own sign-in service at auth.dottab.com, which passes your sign-in details to Little Promises.</p>
+        <p>Google and Apple sign-in are handled directly by the Little Promises API, a Cloudflare Worker using Better Auth. When you sign in with Google or Apple, we receive your name and email address from Google or Apple (if you use Apple's "Hide My Email", this is the private relay address Apple provides), and we use them only to create and keep your account.</p>
 
         <h3>4.2 Legal requirements</h3>
         <p>We may disclose information if required by law or to protect the rights, safety, and security of our users or the service.</p>
