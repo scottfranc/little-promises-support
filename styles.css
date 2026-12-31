@@ -844,7 +844,7 @@ body.page-testers .tester-note__text {
 }
 
 body.page-testers .tester-thanks {
-  margin: 0 auto;
+  margin: 2.5rem auto 0;
   max-width: var(--testers-max);
   padding: 0 0.5rem;
   font-size: 1.0625rem;
