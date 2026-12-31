@@ -23,62 +23,88 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <header class="hero hero--compact">
-        <div class="hero__scene" aria-hidden="true">
-            <span class="hero__glow hero__glow--lime"></span>
-            <span class="hero__glow hero__glow--lilac"></span>
-            <span class="hero__glow hero__glow--ice"></span>
-            <img class="hero__charm hero__charm--rings" src="../assets/keepsake/rings.png" width="80" height="80" alt="">
-            <img class="hero__charm hero__charm--rose" src="../assets/keepsake/rose.png" width="72" height="72" alt="">
-            <img class="hero__charm hero__charm--hearts" src="../assets/keepsake/hearts.png" width="64" height="64" alt="">
-            <img class="hero__charm hero__charm--bloom" src="../assets/keepsake/bloom.png" width="70" height="70" alt="">
-        </div>
-        <div class="hero__inner">
-            <div class="hero__icon-wrap">
-                <img class="hero__icon" src="../assets/app-icon-192.png" width="96" height="96" alt="Little Promises app icon">
+<body class="page-testers">
+    <header class="testers-hero">
+        <div class="testers-hero__glow testers-hero__glow--lime" aria-hidden="true"></div>
+        <div class="testers-hero__glow testers-hero__glow--lilac" aria-hidden="true"></div>
+        <div class="testers-hero__inner">
+            <div class="testers-hero__icon-stage">
+                <img class="testers-hero__deco testers-hero__deco--hearts" src="../assets/android-testers/hearts.png" width="80" height="80" alt="" aria-hidden="true">
+                <div class="testers-hero__icon-wrap">
+                    <img class="testers-hero__icon" src="../assets/app-icon-192.png" width="96" height="96" alt="Little Promises app icon">
+                </div>
+                <img class="testers-hero__deco testers-hero__deco--rings" src="../assets/android-testers/rings.png" width="80" height="80" alt="" aria-hidden="true">
             </div>
-            <h1 class="hero__title">Help test Little Promises on Android</h1>
-            <p class="hero__tagline">We're inviting a small group to try the Android app before it launches on Google Play.</p>
+            <h1 class="testers-hero__title">Help test Little Promises<br>on&nbsp;Android</h1>
+            <p class="testers-hero__tagline">We're inviting a small group to try the Android app before it launches on Google Play.</p>
+            <p class="testers-hero__meta"><span>3 steps</span><span class="testers-hero__meta-dot" aria-hidden="true">·</span><span>2 minutes</span></p>
         </div>
     </header>
 
-    <main class="page page--testers" id="main">
-        <ol class="tester-steps">
-            <li class="tester-step">
-                <div class="tester-step__header">
-                    <span class="tester-step__num" aria-hidden="true">01</span>
-                    <h2 class="tester-step__title">Join the testers group</h2>
+    <main class="testers-main" id="main">
+        <ol class="tester-cards">
+            <li class="tester-card tester-card--ice">
+                <div class="tester-card__body">
+                    <div class="tester-card__content">
+                        <p class="tester-card__eyebrow">STEP 1</p>
+                        <h2 class="tester-card__title">Join the testers group</h2>
+                        <p class="tester-card__text">Join with the same Google account you use on your Android phone. This is what gives you access.</p>
+                    </div>
+                    <img class="tester-card__art" src="../assets/android-testers/letter.png" width="112" height="112" alt="" aria-hidden="true">
                 </div>
-                <p class="tester-step__text">Join with the same Google account you use on your Android phone. This is what gives you access.</p>
-                <a class="btn-primary" data-lp-url="testersGroup" href="https://groups.google.com/g/little-promises-testers" rel="noopener noreferrer">Join the group</a>
+                <a class="tester-card__btn" data-lp-url="testersGroup" href="https://groups.google.com/g/little-promises-testers" rel="noopener noreferrer">
+                    <span>Join the group</span>
+                    <svg class="tester-card__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 7l6 5-6 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
             </li>
-            <li class="tester-step">
-                <div class="tester-step__header">
-                    <span class="tester-step__num" aria-hidden="true">02</span>
-                    <h2 class="tester-step__title">Become a tester</h2>
+            <li class="tester-card tester-card--lilac">
+                <div class="tester-card__body">
+                    <div class="tester-card__content">
+                        <p class="tester-card__eyebrow">STEP 2</p>
+                        <h2 class="tester-card__title">Become a tester</h2>
+                        <p class="tester-card__text">Open the opt-in page and tap “Become a tester”. Use the same Google account.</p>
+                    </div>
+                    <img class="tester-card__art" src="../assets/android-testers/calendar.png" width="112" height="112" alt="" aria-hidden="true">
                 </div>
-                <p class="tester-step__text">Open the opt-in page and tap “Become a tester”. Use the same Google account.</p>
-                <a class="btn-primary" data-lp-url="playOptIn" href="https://play.google.com/apps/testing/com.littlepromises.app" rel="noopener noreferrer">Become a tester</a>
+                <a class="tester-card__btn" data-lp-url="playOptIn" href="https://play.google.com/apps/testing/com.littlepromises.app" rel="noopener noreferrer">
+                    <span>Become a tester</span>
+                    <svg class="tester-card__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 7l6 5-6 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
             </li>
-            <li class="tester-step">
-                <div class="tester-step__header">
-                    <span class="tester-step__num" aria-hidden="true">03</span>
-                    <h2 class="tester-step__title">Install the app</h2>
+            <li class="tester-card tester-card--lime">
+                <div class="tester-card__body">
+                    <div class="tester-card__content">
+                        <p class="tester-card__eyebrow">STEP 3</p>
+                        <h2 class="tester-card__title">Install the app</h2>
+                        <p class="tester-card__text">Download Little Promises from Google Play. It can take a few minutes after opting in to appear.</p>
+                    </div>
+                    <img class="tester-card__art" src="../assets/android-testers/phone.png" width="112" height="112" alt="" aria-hidden="true">
                 </div>
-                <p class="tester-step__text">Download Little Promises from Google Play. It can take a few minutes after opting in to appear.</p>
-                <a class="btn-primary" data-lp-url="playStore" href="https://play.google.com/store/apps/details?id=com.littlepromises.app" rel="noopener noreferrer">Install on Google Play</a>
+                <a class="tester-card__btn" data-lp-url="playStore" href="https://play.google.com/store/apps/details?id=com.littlepromises.app" rel="noopener noreferrer">
+                    <span>Install on Google Play</span>
+                    <svg class="tester-card__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 7l6 5-6 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
             </li>
         </ol>
 
-        <p class="tester-note">Please keep the app installed for at least 14 days. It helps us get Little Promises onto Google Play for everyone.</p>
+        <div class="tester-note">
+            <svg class="tester-note__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3" stroke="#C2FF38" stroke-width="1.75"/>
+                <path d="M3 10h18" stroke="#C2FF38" stroke-width="1.75"/>
+                <path d="M8 3v4M16 3v4" stroke="#C2FF38" stroke-width="1.75" stroke-linecap="round"/>
+                <circle cx="12" cy="15" r="2.25" stroke="#C2FF38" stroke-width="1.75"/>
+            </svg>
+            <p class="tester-note__text">Please keep the app installed for at least 14 days. It helps us get Little Promises onto Google Play for everyone.</p>
+        </div>
         <p class="tester-thanks">Thank you for helping us test Little Promises.</p>
     </main>
 
-    <footer class="site-footer site-footer--testers">
-        <p><a href="../index.html">Support home</a></p>
-        <p class="tester-footer-ios">On iPhone? <a href="https://apps.apple.com/app/id6780211314" rel="noopener noreferrer">Get Little Promises on the App Store</a>.</p>
-        <p>© 2026 Little Promises. All rights reserved.</p>
+    <footer class="testers-footer">
+        <p class="testers-footer__brand">Little Promises</p>
+        <p class="testers-footer__tagline">Small promises. Stronger together.</p>
+        <p class="testers-footer__nav"><a class="testers-footer__link" href="../index.html">Support home</a></p>
+        <p class="testers-footer__ios">On iPhone? <a class="testers-footer__link" href="https://apps.apple.com/app/id6780211314" rel="noopener noreferrer">Get Little Promises on the App Store</a>.</p>
+        <p class="testers-footer__copy">© 2026 Little Promises. All rights reserved.</p>
     </footer>
     <script>
         /* Change tester links here if URLs move */
