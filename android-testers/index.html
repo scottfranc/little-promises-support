@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help test Little Promises on Android</title>
+    <meta name="description" content="Join the Little Promises Android beta: join the testers group, opt in on Google Play, and install the app before public launch.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scottfranc.github.io/little-promises-support/android-testers/">
+    <meta property="og:title" content="Help test Little Promises on Android">
+    <meta property="og:description" content="We're inviting a small group to try the Android app before it launches on Google Play.">
+    <meta property="og:image" content="https://scottfranc.github.io/little-promises-support/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Help test Little Promises on Android">
+    <meta name="twitter:description" content="Join the Little Promises Android beta before launch on Google Play.">
+    <meta name="twitter:image" content="https://scottfranc.github.io/little-promises-support/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="hero hero--compact">
+        <div class="hero__scene" aria-hidden="true">
+            <span class="hero__glow hero__glow--lime"></span>
+            <span class="hero__glow hero__glow--lilac"></span>
+            <span class="hero__glow hero__glow--ice"></span>
+            <img class="hero__charm hero__charm--rings" src="../assets/keepsake/rings.png" width="80" height="80" alt="">
+            <img class="hero__charm hero__charm--rose" src="../assets/keepsake/rose.png" width="72" height="72" alt="">
+            <img class="hero__charm hero__charm--hearts" src="../assets/keepsake/hearts.png" width="64" height="64" alt="">
+            <img class="hero__charm hero__charm--bloom" src="../assets/keepsake/bloom.png" width="70" height="70" alt="">
+        </div>
+        <div class="hero__inner">
+            <div class="hero__icon-wrap">
+                <img class="hero__icon" src="../assets/app-icon-192.png" width="96" height="96" alt="Little Promises app icon">
+            </div>
+            <h1 class="hero__title">Help test Little Promises on Android</h1>
+            <p class="hero__tagline">We're inviting a small group to try the Android app before it launches on Google Play.</p>
+        </div>
+    </header>
+
+    <main class="page page--testers" id="main">
+        <ol class="tester-steps">
+            <li class="tester-step">
+                <div class="tester-step__header">
+                    <span class="tester-step__num" aria-hidden="true">01</span>
+                    <h2 class="tester-step__title">Join the testers group</h2>
+                </div>
+                <p class="tester-step__text">Join with the same Google account you use on your Android phone. This is what gives you access.</p>
+                <a class="btn-primary" data-lp-url="testersGroup" href="https://groups.google.com/g/little-promises-testers" rel="noopener noreferrer">Join the group</a>
+            </li>
+            <li class="tester-step">
+                <div class="tester-step__header">
+                    <span class="tester-step__num" aria-hidden="true">02</span>
+                    <h2 class="tester-step__title">Become a tester</h2>
+                </div>
+                <p class="tester-step__text">Open the opt-in page and tap “Become a tester”. Use the same Google account.</p>
+                <a class="btn-primary" data-lp-url="playOptIn" href="https://play.google.com/apps/testing/com.littlepromises.app" rel="noopener noreferrer">Become a tester</a>
+            </li>
+            <li class="tester-step">
+                <div class="tester-step__header">
+                    <span class="tester-step__num" aria-hidden="true">03</span>
+                    <h2 class="tester-step__title">Install the app</h2>
+                </div>
+                <p class="tester-step__text">Download Little Promises from Google Play. It can take a few minutes after opting in to appear.</p>
+                <a class="btn-primary" data-lp-url="playStore" href="https://play.google.com/store/apps/details?id=com.littlepromises.app" rel="noopener noreferrer">Install on Google Play</a>
+            </li>
+        </ol>
+
+        <p class="tester-note">Please keep the app installed for at least 14 days. It helps us get Little Promises onto Google Play for everyone.</p>
+        <p class="tester-thanks">Thank you for helping us test Little Promises.</p>
+    </main>
+
+    <footer class="site-footer site-footer--testers">
+        <p><a href="../index.html">Support home</a></p>
+        <p class="tester-footer-ios">On iPhone? <a href="https://apps.apple.com/app/id6780211314" rel="noopener noreferrer">Get Little Promises on the App Store</a>.</p>
+        <p>© 2026 Little Promises. All rights reserved.</p>
+    </footer>
+    <script>
+        /* Change tester links here if URLs move */
+        const LP_ANDROID_TESTER_URLS = {
+            testersGroup: "https://groups.google.com/g/little-promises-testers",
+            playOptIn: "https://play.google.com/apps/testing/com.littlepromises.app",
+            playStore: "https://play.google.com/store/apps/details?id=com.littlepromises.app"
+        };
+
+        document.querySelectorAll("[data-lp-url]").forEach(function (el) {
+            var key = el.getAttribute("data-lp-url");
+            if (LP_ANDROID_TESTER_URLS[key]) {
+                el.href = LP_ANDROID_TESTER_URLS[key];
+            }
+        });
+    </script>
+</body>
+</html>
