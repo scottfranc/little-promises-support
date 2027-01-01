@@ -1061,6 +1061,320 @@ body.page-testers .testers-footer__copy {
   }
 }
 
+/* —— Bug report dialog —— */
+
+.bug-report-open--testers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--testers-max, 35rem);
+  margin: 1.75rem auto 0;
+  min-height: 50px;
+  padding: 0.75rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: var(--testers-ink-on-dark, var(--ks-cream));
+  background: transparent;
+  border: 1.5px solid rgba(246, 246, 238, 0.45);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.page-testers .bug-report-open--testers:hover {
+  background: rgba(246, 246, 238, 0.08);
+  border-color: rgba(194, 255, 56, 0.55);
+  color: var(--testers-ink-on-dark);
+}
+
+body.page-testers .bug-report-open--testers:focus-visible {
+  outline: 2px solid var(--ks-lime);
+  outline-offset: 3px;
+}
+
+.settings-list__row--button {
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ks-hair);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.settings-list__row--button:last-child {
+  border-bottom: none;
+}
+
+.bug-report-dialog {
+  margin: auto;
+  padding: 0;
+  max-width: calc(100vw - 1.5rem);
+  width: 22.5rem;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--ks-ink);
+  box-shadow: 0 20px 50px rgba(5, 44, 35, 0.22);
+}
+
+.bug-report-dialog::backdrop {
+  background: rgba(5, 44, 35, 0.55);
+}
+
+.bug-report-dialog__panel {
+  max-height: min(90vh, 40rem);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(1.15rem, 4vw, 1.5rem);
+  background: var(--ks-surface);
+  border: 1px solid var(--ks-hair);
+  border-radius: var(--radius-card);
+}
+
+.bug-report-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bug-report-dialog__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ks-ink);
+}
+
+.bug-report-dialog__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -0.25rem -0.25rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--ks-page);
+  color: var(--ks-muted);
+  cursor: pointer;
+}
+
+.bug-report-dialog__close:hover {
+  background: var(--ks-float-bg);
+  color: var(--ks-ink);
+}
+
+.bug-report-dialog__close:focus-visible {
+  outline: 2px solid var(--ks-link);
+  outline-offset: 2px;
+}
+
+.bug-report-dialog__error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ks-ink);
+  background: #fff4ee;
+  border: 1px solid rgba(255, 103, 29, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.bug-report-dialog__error[hidden],
+.bug-report-dialog__success[hidden],
+.bug-report-form[hidden] {
+  display: none;
+}
+
+.bug-report-dialog__success {
+  padding: 0.5rem 0 0.25rem;
+  text-align: center;
+}
+
+.bug-report-dialog__success-text {
+  margin: 0 0 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ks-ink);
+  text-wrap: balance;
+}
+
+.bug-report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bug-report-field--hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bug-report-field label,
+.bug-report-fieldset legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ks-ink);
+}
+
+.bug-report-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.bug-report-required {
+  font-weight: 500;
+  color: var(--ks-muted);
+  font-size: 0.8125rem;
+}
+
+.bug-report-optional {
+  font-weight: 500;
+  color: var(--ks-muted);
+  font-size: 0.8125rem;
+}
+
+.bug-report-field__hint {
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--ks-muted);
+  line-height: 1.4;
+}
+
+.bug-report-field__error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #b44a12;
+  min-height: 0;
+}
+
+.bug-report-field__error:empty {
+  display: none;
+}
+
+.bug-report-field input[type="text"],
+.bug-report-field input[type="email"],
+.bug-report-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ks-ink);
+  background: var(--ks-page);
+  border: 1px solid var(--ks-hair);
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.bug-report-field textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.bug-report-field input:focus-visible,
+.bug-report-field textarea:focus-visible {
+  outline: 2px solid var(--ks-link);
+  outline-offset: 1px;
+  border-color: var(--ks-link);
+}
+
+.bug-report-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.bug-report-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ks-tertiary);
+  cursor: pointer;
+}
+
+.bug-report-radio input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--ks-btn-bg);
+}
+
+.bug-report-dialog__actions {
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.bug-report-dialog__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  width: 100%;
+  padding: 0.7rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bug-report-dialog__btn--primary {
+  background: var(--ks-btn-bg);
+  color: var(--ks-btn-fg);
+}
+
+.bug-report-dialog__btn--primary:hover:not(:disabled) {
+  background: #0a3d30;
+}
+
+.bug-report-dialog__btn--primary:focus-visible {
+  outline: 2px solid var(--ks-link);
+  outline-offset: 3px;
+}
+
+.bug-report-dialog__btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bug-report-dialog__success .bug-report-dialog__btn {
+  max-width: 12rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 400px) {
+  .bug-report-dialog {
+    width: 24rem;
+  }
+}
+
 @media (min-width: 1100px) {
   .hero::before {
     content: "";
