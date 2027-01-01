@@ -6,6 +6,15 @@
   var FORM_ID = "bug-report-form";
   var SUCCESS_ID = "bug-report-success";
   var ERROR_ID = "bug-report-error-banner";
+  var TURNSTILE_CONTAINER_ID = "bug-report-turnstile";
+  var TURNSTILE_SITEKEY = "0x4AAAAAAHMJfqgJqBeVHBLB";
+
+  var turnstileWidgetId = null;
+  var turnstileToken = null;
+  var turnstileApiReady = false;
+  var turnstileApiFailed = false;
+  var pendingTurnstileRender = false;
+  var formSubmitting = false;
 
   var FOCUSABLE =
     'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -84,6 +93,11 @@
       '      <div class="bug-report-field">' +
       '        <label for="bug-report-email">Email <span class="bug-report-optional">(optional, if you&rsquo;d like a&nbsp;reply)</span></label>' +
       '        <input type="email" id="bug-report-email" name="contact_email" maxlength="254" autocomplete="email" inputmode="email" />' +
+      "      </div>" +
+      '      <div class="bug-report-turnstile-wrap">' +
+      '        <div id="' +
+      TURNSTILE_CONTAINER_ID +
+      '" class="bug-report-turnstile"></div>' +
       "      </div>" +
       '      <div class="bug-report-dialog__actions">' +
       '        <button type="submit" class="bug-report-dialog__btn bug-report-dialog__btn--primary" id="bug-report-submit">Send report</button>' +
@@ -182,15 +196,191 @@
     clearFieldErrors(form);
   }
 
+  function syncSubmitDisabled(form) {
+    var btn = document.getElementById("bug-report-submit");
+    if (!btn) {
+      return;
+    }
+    var allowSubmit = !!turnstileToken && !turnstileApiFailed;
+    btn.disabled = formSubmitting || !allowSubmit;
+    btn.textContent = formSubmitting ? "Sending…" : "Send report";
+  }
+
+  function destroyTurnstileWidget() {
+    if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.remove === "function") {
+      try {
+        window.turnstile.remove(turnstileWidgetId);
+      } catch (err) {
+        /* ignore */
+      }
+    }
+    turnstileWidgetId = null;
+    var container = document.getElementById(TURNSTILE_CONTAINER_ID);
+    if (container) {
+      container.innerHTML = "";
+    }
+  }
+
+  function resetTurnstileChallenge() {
+    turnstileToken = null;
+    if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+      try {
+        window.turnstile.reset(turnstileWidgetId);
+      } catch (err) {
+        destroyTurnstileWidget();
+        scheduleTurnstileRender();
+        return;
+      }
+    }
+    var form = document.getElementById(FORM_ID);
+    if (form) {
+      syncSubmitDisabled(form);
+    }
+  }
+
+  function onTurnstileToken(token) {
+    turnstileToken = token;
+    var banner = document.getElementById(ERROR_ID);
+    if (banner && !banner.hidden) {
+      var bannerText = banner.textContent;
+      if (
+        bannerText.indexOf("The security check expired.") === 0 ||
+        bannerText.indexOf("The security check failed.") === 0 ||
+        bannerText.indexOf("The security check timed out.") === 0 ||
+        bannerText.indexOf("Please complete the security check before sending") === 0
+      ) {
+        banner.hidden = true;
+        banner.textContent = "";
+      }
+    }
+    var form = document.getElementById(FORM_ID);
+    if (form) {
+      syncSubmitDisabled(form);
+    }
+  }
+
+  function onTurnstileChallengeInvalid() {
+    turnstileToken = null;
+    var form = document.getElementById(FORM_ID);
+    if (form) {
+      syncSubmitDisabled(form);
+    }
+  }
+
+  function showTurnstileUserError(message) {
+    var banner = document.getElementById(ERROR_ID);
+    if (banner) {
+      banner.textContent = message.replace(/&nbsp;/g, "\u00a0");
+      banner.hidden = false;
+    }
+  }
+
+  function renderTurnstileWidget() {
+    pendingTurnstileRender = false;
+    destroyTurnstileWidget();
+    turnstileToken = null;
+
+    var form = document.getElementById(FORM_ID);
+    if (turnstileApiFailed) {
+      showTurnstileUserError(
+        "The security check could not load. Please refresh the page and try&nbsp;again."
+      );
+      if (form) {
+        syncSubmitDisabled(form);
+      }
+      return;
+    }
+
+    if (!turnstileApiReady || !window.turnstile || typeof window.turnstile.render !== "function") {
+      pendingTurnstileRender = true;
+      if (form) {
+        syncSubmitDisabled(form);
+      }
+      return;
+    }
+
+    var container = document.getElementById(TURNSTILE_CONTAINER_ID);
+    if (!container) {
+      return;
+    }
+
+    try {
+      turnstileWidgetId = window.turnstile.render(container, {
+        sitekey: TURNSTILE_SITEKEY,
+        action: "bug_report",
+        appearance: "interaction-only",
+        size: "flexible",
+        callback: function (token) {
+          onTurnstileToken(token);
+        },
+        "expired-callback": function () {
+          onTurnstileChallengeInvalid();
+          showTurnstileUserError(
+            "The security check expired. Please complete it again before&nbsp;sending."
+          );
+        },
+        "error-callback": function () {
+          onTurnstileChallengeInvalid();
+          showTurnstileUserError(
+            "The security check failed. Please try again before&nbsp;sending."
+          );
+        },
+        "timeout-callback": function () {
+          onTurnstileChallengeInvalid();
+          showTurnstileUserError(
+            "The security check timed out. Please try again before&nbsp;sending."
+          );
+        }
+      });
+    } catch (err) {
+      turnstileWidgetId = null;
+      showTurnstileUserError(
+        "The security check could not start. Please refresh the page and try&nbsp;again."
+      );
+    }
+
+    if (form) {
+      syncSubmitDisabled(form);
+    }
+  }
+
+  function scheduleTurnstileRender() {
+    var dialog = getDialog();
+    if (!dialog || !dialog.open) {
+      return;
+    }
+    if (turnstileApiReady && window.turnstile) {
+      renderTurnstileWidget();
+    } else {
+      pendingTurnstileRender = true;
+      var form = document.getElementById(FORM_ID);
+      if (form) {
+        syncSubmitDisabled(form);
+      }
+    }
+  }
+
+  function onTurnstileApiReady() {
+    turnstileApiReady = true;
+    if (pendingTurnstileRender) {
+      renderTurnstileWidget();
+    }
+  }
+
+  window.bugReportTurnstileOnload = onTurnstileApiReady;
+
   function openDialog(trigger) {
     var defaultPlatform = trigger.getAttribute("data-bug-report-default-platform") || "android";
     var dialog = createDialog(defaultPlatform);
     lastTrigger = trigger;
     resetDialogState(dialog);
     var form = document.getElementById(FORM_ID);
+    destroyTurnstileWidget();
+    turnstileToken = null;
+    formSubmitting = false;
     if (form) {
       form.reset();
-      setSubmitting(form, false);
+      syncSubmitDisabled(form);
     }
     setPlatformDefault(dialog, defaultPlatform);
 
@@ -199,6 +389,8 @@
     } else {
       dialog.setAttribute("open", "");
     }
+
+    scheduleTurnstileRender();
 
     var summary = document.getElementById("bug-report-summary");
     if (summary) {
@@ -242,15 +434,15 @@
     if (email) {
       payload.contact_email = email;
     }
+    if (turnstileToken) {
+      payload.turnstile_token = turnstileToken;
+    }
     return payload;
   }
 
   function setSubmitting(form, submitting) {
-    var btn = document.getElementById("bug-report-submit");
-    if (btn) {
-      btn.disabled = submitting;
-      btn.textContent = submitting ? "Sending…" : "Send report";
-    }
+    formSubmitting = submitting;
+    syncSubmitDisabled(form);
     form.querySelectorAll("input, textarea, button").forEach(function (el) {
       if (el.id === "bug-report-submit") {
         return;
@@ -312,6 +504,13 @@
       return;
     }
 
+    if (!turnstileToken) {
+      showTurnstileUserError(
+        "Please complete the security check before sending your&nbsp;report."
+      );
+      return;
+    }
+
     setSubmitting(form, true);
     var payload = buildPayload(form);
 
@@ -329,6 +528,7 @@
       })
       .then(function (result) {
         setSubmitting(form, false);
+        resetTurnstileChallenge();
         if (result.ok) {
           showSuccess();
         } else {
@@ -337,11 +537,35 @@
       })
       .catch(function () {
         setSubmitting(form, false);
+        resetTurnstileChallenge();
         showFailure();
       });
   }
 
   function init() {
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      onTurnstileApiReady();
+    }
+
+    var turnstileScript = document.getElementById("bug-report-turnstile-script");
+    if (turnstileScript) {
+      turnstileScript.addEventListener("error", function () {
+        turnstileApiFailed = true;
+        if (pendingTurnstileRender) {
+          renderTurnstileWidget();
+        }
+        var dialog = getDialog();
+        if (dialog && dialog.open) {
+          showTurnstileUserError(
+            "The security check could not load. Please refresh the page and try&nbsp;again."
+          );
+          var form = document.getElementById(FORM_ID);
+          if (form) {
+            syncSubmitDisabled(form);
+          }
+        }
+      });
+    }
     document.querySelectorAll("[data-bug-report-open]").forEach(function (trigger) {
       trigger.addEventListener("click", function () {
         openDialog(trigger);

@@ -1324,6 +1324,15 @@ body.page-testers .bug-report-open--testers:focus-visible {
   accent-color: var(--ks-btn-bg);
 }
 
+.bug-report-turnstile-wrap {
+  margin-top: 0.15rem;
+}
+
+.bug-report-turnstile {
+  width: 100%;
+  max-width: 100%;
+}
+
 .bug-report-dialog__actions {
   margin-top: 0.25rem;
   padding-top: 0.25rem;
